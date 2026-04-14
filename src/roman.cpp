@@ -1,3 +1,5 @@
+// Copyright [2026] <Gabriel M.S.O.>
+// src/roman.cpp
 #include "roman.hpp"
 #include <cctype>
 #include <stdexcept>
@@ -8,6 +10,9 @@
  * Helper function,
  * not in header, since it is only supposed to be used here
  * much like a private function in java or python.
+ * We can get a translator map by accessing this site:
+ * <https://www.numere-romane.ro/rule1-roman-numerals-set-of-basic-symbols.php?lang=en>
+ * Thank god you didnt ask for anything greater than 3000...
  */
 static int charToValue(char c) {
   static const std::unordered_map<char, int> romanMap = {

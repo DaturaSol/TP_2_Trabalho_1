@@ -1,3 +1,5 @@
+// Copyright [2026] <Gabriel M.S.O.>
+// include/roman.hpp
 #pragma once
 
 #include <cstddef>
