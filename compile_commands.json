@@ -1,0 +1,33 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++11",
+      "-Wall",
+      "-Iinclude",
+      "-c",
+      "-o",
+      "build/roman.o",
+      "src/roman.cpp"
+    ],
+    "directory": "/workspaces/trabalho1_for_real",
+    "file": "/workspaces/trabalho1_for_real/src/roman.cpp",
+    "output": "/workspaces/trabalho1_for_real/build/roman.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-c",
+      "-std=c++11",
+      "-Wall",
+      "-Iinclude",
+      "build/roman.o",
+      "-o",
+      "build/test_roman",
+      "tests/test_roman.cpp"
+    ],
+    "directory": "/workspaces/trabalho1_for_real",
+    "file": "/workspaces/trabalho1_for_real/tests/test_roman.cpp",
+    "output": "/workspaces/trabalho1_for_real/build/test_roman"
+  }
+]
