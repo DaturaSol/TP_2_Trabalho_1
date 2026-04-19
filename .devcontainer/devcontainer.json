@@ -17,8 +17,17 @@ too much work to set that shit up. I am ok with simple vs code.
             "extensions": [
                 "llvm-vs-code-extensions.vscode-clangd", // I enjoy proper documentation while coding.
                 "ms-vscode.cpptools",
-                "twxs.cmake"
-            ]
+                "twxs.cmake",
+                "yzhang.markdown-all-in-one" // Great to read my markdown
+            ],
+            "settings": {
+                // This disables the MS IntelliSense so it doesn't conflict with clangd
+                "C_Cpp.intelliSenseEngine": "disabled",
+                "clangd.path": "/usr/bin/clangd",
+                "clangd.fallbackFlags": [
+                    "-std=c++20"
+                ]
+            }
         }
     },
     "remoteUser": "root"
