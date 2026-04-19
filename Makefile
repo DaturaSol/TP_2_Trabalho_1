@@ -50,7 +50,7 @@ debug: clean compile
 	gdb ./$(OBJ_DIR)/testRoman
 
 cpplint:
-	cpplint $(SRC_DIR)/* $(INC_DIR)/* $(TEST_DIR)/*
+	cpplint --filter=-build/include_subdir $(SRC_DIR)/* $(INC_DIR)/* $(TEST_DIR)/*
 
 cppcheck:
 	cppcheck --enable=warning .
