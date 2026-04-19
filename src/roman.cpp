@@ -178,6 +178,10 @@ int romanToArabic(const std::string &input) {
       if (pairVal > lastVal) {
         return -1;
       }
+      // Also cannot reuse a pair
+      if (curr == lastLesser) {
+        return -1;
+      }
       lastVal = pairVal;
       lastLesser = curr;
       result += pairVal;
