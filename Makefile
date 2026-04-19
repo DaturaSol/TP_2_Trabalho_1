@@ -61,5 +61,8 @@ valgrid: compile
 format:
 	clang-format -i $(SRC_DIR)/* $(INC_DIR)/roman/* $(TEST_DIR)/*
 
+format-check:
+	clang-format --dry-run --Werror $(SRC_DIR)/* $(INC_DIR)/roman/* $(TEST_DIR)/*
+
 clean: 
 	rm -rf $(OBJ_DIR) $(COV_DIR)
