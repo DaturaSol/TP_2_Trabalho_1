@@ -1,7 +1,8 @@
 // Copyright [2026] <Gabriel M.S.O.>
 // tests/testRoman.cpp
-#include "roman.hpp"
 #include "gtest/gtest.h"
+#include "roman/roman.hpp"
+
 /*
  * There are a few rules when writing roman numerals, you can be torture by
  * visiting:
@@ -91,34 +92,34 @@ TEST(RomanToArabic, MMXXVI) { EXPECT_EQ(romanToArabic("MMXXVI"), 2026); }
 // Counter Examples - invalid mixtures
 TEST(RomanToArabic, Mix_IXC) {
   EXPECT_EQ(romanToArabic("IXC"), -1);
-} // IX is valid but then C makes it non-canonical
+}  // IX is valid but then C makes it non-canonical
 TEST(RomanToArabic, Mix_XCX) {
   EXPECT_EQ(romanToArabic("XCX"), -1);
-} // subtractive followed by same lesser symbol
+}  // subtractive followed by same lesser symbol
 TEST(RomanToArabic, Mix_CMM) {
   EXPECT_EQ(romanToArabic("CMM"), -1);
-} // subtractive followed by same larger symbol
+}  // subtractive followed by same larger symbol
 TEST(RomanToArabic, Mix_XCXC) {
   EXPECT_EQ(romanToArabic("XCXC"), -1);
-} // subtractive pair repeated
+}  // subtractive pair repeated
 TEST(RomanToArabic, Mix_CMCD) {
   EXPECT_EQ(romanToArabic("CMCD"), -1);
-} // two subtractive pairs, descending broken
+}  // two subtractive pairs, descending broken
 TEST(RomanToArabic, Mix_MCMC) {
   EXPECT_EQ(romanToArabic("MCMC"), -1);
-} // CM followed by C breaks canonical order
+}  // CM followed by C breaks canonical order
 TEST(RomanToArabic, Mix_IXI) {
   EXPECT_EQ(romanToArabic("IXI"), -1);
-} // additive after subtractive same symbol
+}  // additive after subtractive same symbol
 TEST(RomanToArabic, Mix_IVI) {
   EXPECT_EQ(romanToArabic("IVI"), -1);
-} // additive after subtractive same symbol
+}  // additive after subtractive same symbol
 TEST(RomanToArabic, Mix_VIV) {
   EXPECT_EQ(romanToArabic("VIV"), -1);
-} // IV preceded by V
+}  // IV preceded by V
 TEST(RomanToArabic, Mix_LXL) {
   EXPECT_EQ(romanToArabic("LXL"), -1);
-} // XL preceded by L
+}  // XL preceded by L
 
 // Whitespace handling
 TEST(RomanToArabic, Mix_Whitespace_Leading) {

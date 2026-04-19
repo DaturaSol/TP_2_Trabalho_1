@@ -7,7 +7,8 @@
  * link:
  * <https://www.numere-romane.ro/rule1-roman-numerals-set-of-basic-symbols.php?lang=en>
  */
-#include "roman.hpp"
+#include "roman/roman.hpp"
+
 #include <cctype>
 #include <cstddef>
 #include <stdexcept>
@@ -83,8 +84,7 @@ static bool isRuleTwoConformant(const std::string &s) {
     for (int i = 0; i < stringLenght; ++i) {
       if (s[i] == thrice) {
         ++count;
-        if (count > 3)
-          return false;
+        if (count > 3) return false;
       } else {
         count = 0;
       }
@@ -96,18 +96,18 @@ static bool isRuleTwoConformant(const std::string &s) {
 // Rule III.
 static bool isAllowedSubtractive(char lesser, char larger) {
   switch (lesser) {
-  case 'I': {
-    return larger == 'V' || larger == 'X';
-  }
-  case 'X': {
-    return larger == 'L' || larger == 'C';
-  }
-  case 'C': {
-    return larger == 'D' || larger == 'M';
-  }
-  default: {
-    return false;
-  }
+    case 'I': {
+      return larger == 'V' || larger == 'X';
+    }
+    case 'X': {
+      return larger == 'L' || larger == 'C';
+    }
+    case 'C': {
+      return larger == 'D' || larger == 'M';
+    }
+    default: {
+      return false;
+    }
   }
 }
 
@@ -185,7 +185,7 @@ int romanToArabic(const std::string &input) {
       lastVal = pairVal;
       lastLesser = curr;
       result += pairVal;
-      ++i; // Skip the next
+      ++i;  // Skip the next
     }
     // Rule IV: Additive Notation
     else {

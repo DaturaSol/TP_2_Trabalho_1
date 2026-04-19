@@ -31,7 +31,7 @@ $(COV_DIR):
 	mkdir -p $(COV_DIR)
 
 # Compiles roman.o
-$(OBJ_DIR)/roman.o: $(SRC_DIR)/roman.cpp $(INC_DIR)/roman.hpp | $(OBJ_DIR)
+$(OBJ_DIR)/roman.o: $(SRC_DIR)/roman.cpp $(INC_DIR)/roman/roman.hpp | $(OBJ_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Compiles testRoman
@@ -50,7 +50,7 @@ debug: clean compile
 	gdb ./$(OBJ_DIR)/testRoman
 
 cpplint:
-	cpplint $(SRC_DIR)/* $(INC_DIR)/* $(TEST_DIR)/*
+	cpplint $(SRC_DIR)/* $(INC_DIR)/roman/* $(TEST_DIR)/*
 
 cppcheck:
 	cppcheck --enable=warning .

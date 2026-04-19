@@ -23,11 +23,11 @@
       "-Iinclude",
       "build/roman.o",
       "-o",
-      "build/test_roman",
-      "tests/test_roman.cpp"
+      "build/testRoman",
+      "tests/testRoman.cpp"
     ],
     "directory": "/workspaces/trabalho1_for_real",
-    "file": "/workspaces/trabalho1_for_real/tests/test_roman.cpp",
-    "output": "/workspaces/trabalho1_for_real/build/test_roman"
+    "file": "/workspaces/trabalho1_for_real/tests/testRoman.cpp",
+    "output": "/workspaces/trabalho1_for_real/build/testRoman"
   }
 ]
