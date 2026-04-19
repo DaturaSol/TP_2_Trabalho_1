@@ -1,52 +1,88 @@
 // Copyright [2026] <Gabriel M.S.O.>
 // src/roman.cpp
+/*
+ * Second attemp to make a proper Roman to Arabic convertor i will be following
+ * this set of rules for the translation.
+ * All rules mentioned into this project will be in the followed link bellow.
+ * link:
+ * <https://www.numere-romane.ro/rule1-roman-numerals-set-of-basic-symbols.php?lang=en>
+ */
 #include "roman.hpp"
 #include <cctype>
+#include <cstddef>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
 
+// Helpers
 /**
- * Helper function,
- * not in header, since it is only supposed to be used here
- * much like a private function in java or python.
- * We can get a translator map by accessing this site:
- * <https://www.numere-romane.ro/rule1-roman-numerals-set-of-basic-symbols.php?lang=en>
- * Thank god you didnt ask for anything greater than 3000...
+ * trim function just to make thing allround
  */
-static int charToValue(char c) {
-  static const std::unordered_map<char, int> romanMap = {
-      {'I', 1},   {'V', 5},   {'X', 10},  {'L', 50},
-      {'C', 100}, {'D', 500}, {'M', 1000}};
-  char up = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-  return romanMap.at(up);
+static std::string trim(const std::string &s) {
+  // All types of possible whitespaces
+  const char *whitespace = " \t\n\r\f\v";
+  const size_t first = s.find_first_not_of(whitespace);
+  if (first == std::string::npos) {
+    return "";
+  }
+  const size_t last = s.find_last_not_of(whitespace);
+  return s.substr(first, last - first + 1);
 }
 
-int romanToArabic(const std::string &roman) {
+static void makeUpper(std::string &s) {
+  for (char &c : s) {
+    c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+  }
+}
+
+// Rule I
+static const std::unordered_map<char, int> kRomanValues = {
+    {'I', 1},   {'V', 5},   {'X', 10},  {'L', 50},
+    {'C', 100}, {'D', 500}, {'M', 1000}};
+
+static int getRomanValue(char c) {
+  std::unordered_map<char, int>::const_iterator it = kRomanValues.find(c);
+  if (it != kRomanValues.end()) {
+    return it->second;
+  }
+  return -1;
+}
+
+static bool isRuleOneConformant(const std::string &s) {
+  if (s.empty()) {
+    return false;
+  }
+  for (char c : s) {
+    if (getRomanValue(c) == -1) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Function
+int romanToArabic(const std::string &input) {
+  // Clear whitespaces
+  std::string roman = trim(input);
+  // Empty string or surpass the max allowed lenght
   if (roman.length() > MAX_ROMAN_LENGHT) {
     return -1;
   }
-  if (roman.empty()) {
-    return 0;
-  }
-  int total = 0;
-  int lastValue = 0;
-  for (int i = static_cast<int>(roman.length()) - 1; i >= 0; i--) {
-    try {
-      int currentValue = charToValue(roman[i]);
-      if (currentValue < lastValue) {
-        total -= currentValue;
-      } else {
-        total += currentValue;
-      }
-      lastValue = currentValue;
-    } catch (const std::out_of_range &e) {
-      // In case some value isnt in our dictionary
-      return -1;
-    }
-  }
-  if (total > MAX_ROMAN_VALUE || total <= 0) {
+  // Uppercase all characters
+  makeUpper(roman);
+
+  // Rule I
+  if (!isRuleOneConformant(roman)) {
     return -1;
   }
-  return total;
+
+  // Rule III and IV
+  int result = 0;
+
+  // Check range
+  if (result < 1 || result > MAX_ROMAN_VALUE) {
+    return -1;
+  }
+
+  return result;
 }
