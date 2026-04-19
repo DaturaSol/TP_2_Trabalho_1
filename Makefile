@@ -43,7 +43,7 @@ test: compile
 
 gcov: CXXFLAGS += -fprofile-arcs -ftest-coverage
 gcov: clean compile test | $(COV_DIR)
-	cd $(COV_DIR) && gcov -o ../$(OBJ_DIR) ../$(SRC_DIR)/roman.cpp
+	cd $(COV_DIR) && gcov -o ../$(OBJ_DIR) ../$(SRC_DIR)/roman.cpp 2>/dev/null | head -4
 
 debug: CXXFLAGS += -g
 debug: clean compile
