@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y \
     git \
     python3-pip \
     libgtest-dev \
+    clang-format \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip3 install cpplint
