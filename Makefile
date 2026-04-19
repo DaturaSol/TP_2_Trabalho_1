@@ -8,6 +8,7 @@ SRC_DIR = src
 INC_DIR = include
 OBJ_DIR = build
 TEST_DIR = tests
+COV_DIR = coverage
 
 # target: dependencies | prerequisites
 #	command
@@ -26,6 +27,9 @@ compile: $(OBJ_DIR)/testRoman
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
+$(COV_DIR):
+	mkdir -p $(COV_DIR)
+
 # Compiles roman.o
 $(OBJ_DIR)/roman.o: $(SRC_DIR)/roman.cpp $(INC_DIR)/roman.hpp | $(OBJ_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
@@ -38,8 +42,8 @@ test: compile
 	./$(OBJ_DIR)/testRoman
 
 gcov: CXXFLAGS += -fprofile-arcs -ftest-coverage
-gcov: clean compile test
-	gcov -o $(OBJ_DIR) $(SRC_DIR)/roman.cpp
+gcov: clean compile test | $(COV_DIR)
+	cd $(COV_DIR) && gcov -o ../$(OBJ_DIR) ../$(SRC_DIR)/roman.cpp
 
 debug: CXXFLAGS += -g
 debug: clean compile
