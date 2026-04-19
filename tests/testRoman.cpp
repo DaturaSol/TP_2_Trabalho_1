@@ -73,5 +73,70 @@ TEST(RomanToArabic, Rule_IV_VIII) { EXPECT_EQ(romanToArabic("VIII"), 8); }
 TEST(RomanToArabic, Rule_IV_LXXX) { EXPECT_EQ(romanToArabic("LXXX"), 80); }
 TEST(RomanToArabic, Rule_IV_DCCC) { EXPECT_EQ(romanToArabic("DCCC"), 800); }
 
-// Mixtures
-TEST(RomanToArabic, XXXIX) { EXPECT_EQ(romanToArabic("XXXIX"), 39); }
+// Additive + Subtractive combinations
+TEST(RomanToArabic, XIV) { EXPECT_EQ(romanToArabic("XIV"), 14); }
+TEST(RomanToArabic, XIX) { EXPECT_EQ(romanToArabic("XIX"), 19); }
+TEST(RomanToArabic, XLIV) { EXPECT_EQ(romanToArabic("XLIV"), 44); }
+TEST(RomanToArabic, XLIX) { EXPECT_EQ(romanToArabic("XLIX"), 49); }
+TEST(RomanToArabic, XCIX) { EXPECT_EQ(romanToArabic("XCIX"), 99); }
+TEST(RomanToArabic, CDXLIV) { EXPECT_EQ(romanToArabic("CDXLIV"), 444); }
+TEST(RomanToArabic, CDXLIX) { EXPECT_EQ(romanToArabic("CDXLIX"), 449); }
+TEST(RomanToArabic, CMXCIX) { EXPECT_EQ(romanToArabic("CMXCIX"), 999); }
+TEST(RomanToArabic, MCMXCIX) { EXPECT_EQ(romanToArabic("MCMXCIX"), 1999); }
+TEST(RomanToArabic, MMCMXCIX) { EXPECT_EQ(romanToArabic("MMCMXCIX"), 2999); }
+TEST(RomanToArabic, MCMLIV) { EXPECT_EQ(romanToArabic("MCMLIV"), 1954); }
+TEST(RomanToArabic, MCMXC) { EXPECT_EQ(romanToArabic("MCMXC"), 1990); }
+TEST(RomanToArabic, MMXXVI) { EXPECT_EQ(romanToArabic("MMXXVI"), 2026); }
+
+// Counter Examples - invalid mixtures
+TEST(RomanToArabic, Mix_IXC) {
+  EXPECT_EQ(romanToArabic("IXC"), -1);
+} // IX is valid but then C makes it non-canonical
+TEST(RomanToArabic, Mix_XCX) {
+  EXPECT_EQ(romanToArabic("XCX"), -1);
+} // subtractive followed by same lesser symbol
+TEST(RomanToArabic, Mix_CMM) {
+  EXPECT_EQ(romanToArabic("CMM"), -1);
+} // subtractive followed by same larger symbol
+TEST(RomanToArabic, Mix_XCXC) {
+  EXPECT_EQ(romanToArabic("XCXC"), -1);
+} // subtractive pair repeated
+TEST(RomanToArabic, Mix_CMCD) {
+  EXPECT_EQ(romanToArabic("CMCD"), -1);
+} // two subtractive pairs, descending broken
+TEST(RomanToArabic, Mix_MCMC) {
+  EXPECT_EQ(romanToArabic("MCMC"), -1);
+} // CM followed by C breaks canonical order
+TEST(RomanToArabic, Mix_IXI) {
+  EXPECT_EQ(romanToArabic("IXI"), -1);
+} // additive after subtractive same symbol
+TEST(RomanToArabic, Mix_IVI) {
+  EXPECT_EQ(romanToArabic("IVI"), -1);
+} // additive after subtractive same symbol
+TEST(RomanToArabic, Mix_VIV) {
+  EXPECT_EQ(romanToArabic("VIV"), -1);
+} // IV preceded by V
+TEST(RomanToArabic, Mix_LXL) {
+  EXPECT_EQ(romanToArabic("LXL"), -1);
+} // XL preceded by L
+
+// Whitespace handling
+TEST(RomanToArabic, Mix_Whitespace_Leading) {
+  EXPECT_EQ(romanToArabic("   XIV"), 14);
+}
+TEST(RomanToArabic, Mix_Whitespace_Trailing) {
+  EXPECT_EQ(romanToArabic("XIV   "), 14);
+}
+TEST(RomanToArabic, Mix_Whitespace_Both) {
+  EXPECT_EQ(romanToArabic("  XIV  "), 14);
+}
+TEST(RomanToArabic, Mix_Whitespace_Only) {
+  EXPECT_EQ(romanToArabic("   "), -1);
+}
+
+// Case insensitivity
+TEST(RomanToArabic, Mix_Lowercase) { EXPECT_EQ(romanToArabic("xiv"), 14); }
+TEST(RomanToArabic, Mix_MixedCase) { EXPECT_EQ(romanToArabic("xIv"), 14); }
+TEST(RomanToArabic, Mix_LowerMCMXCIX) {
+  EXPECT_EQ(romanToArabic("mcmxcix"), 1999);
+}
