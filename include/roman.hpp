@@ -22,4 +22,4 @@ static const int MAX_ROMAN_VALUE = 3000;
  * @author Gabriel M.S.O.
  * Just like Java, or java is just like C, i am not sure...
  */
-int romanToArabic(const std::string &roman);
+int romanToArabic(const std::string &input);
