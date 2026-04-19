@@ -60,6 +60,39 @@ static bool isRuleOneConformant(const std::string &s) {
   return true;
 }
 
+// Rule II.
+/**
+ * Checks if for a given string {'V', 'L', 'D'} apper only once
+ * and {'I', 'X', 'C', 'M'} donst apper more than 3 times in a row
+ */
+static bool isRuleTwoConformant(const std::string &s) {
+  for (char once : {'V', 'L', 'D'}) {
+    int count = 0;
+    for (char c : s) {
+      if (c == once) {
+        ++count;
+      }
+      if (count > 1) {
+        return false;
+      }
+    }
+  }
+  int stringLenght = static_cast<int>(s.length());
+  for (char thrice : {'I', 'X', 'C', 'M'}) {
+    int count = 0;
+    for (int i = 0; i < stringLenght; ++i) {
+      if (s[i] == thrice) {
+        ++count;
+        if (count > 3)
+          return false;
+      } else {
+        count = 0;
+      }
+    }
+  }
+  return true;
+}
+
 // Function
 int romanToArabic(const std::string &input) {
   // Clear whitespaces
@@ -73,6 +106,11 @@ int romanToArabic(const std::string &input) {
 
   // Rule I
   if (!isRuleOneConformant(roman)) {
+    return -1;
+  }
+
+  // Rule II
+  if (!isRuleTwoConformant(roman)) {
     return -1;
   }
 
