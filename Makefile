@@ -59,4 +59,4 @@ valgrid: compile
 	valgird --leak-check=full ./$(OBJ_DIR)/testRoman
 
 clean: 
-	rm -rf $(OBJ_DIR) *.gcov *.gcda *.gcno
+	rm -rf $(OBJ_DIR) $(COV_DIR)
