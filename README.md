@@ -86,3 +86,4 @@ pip3 install cpplint
 8. **git**: Version control for tracking progress and milestones.
 9. **python3-pip**: Used to install `cpplint`.
 10. **libgtest-dev**: Google Test library for unit testing.
+11. **clang-format**: clang formatter.
