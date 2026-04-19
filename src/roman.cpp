@@ -185,10 +185,8 @@ int romanToArabic(const std::string &input) {
       lastVal = pairVal;
       lastLesser = curr;
       result += pairVal;
-      ++i;  // Skip the next
-    }
-    // Rule IV: Additive Notation
-    else {
+      ++i;    // Skip the next
+    } else {  // Rule IV: Additive Notation
       // Value must be in crescent order
       if (curr > lastVal) {
         return -1;
