@@ -154,6 +154,8 @@ int romanToArabic(const std::string &input) {
   // Rule III and IV
   int stringLenght = static_cast<int>(roman.length());
   int result = 0;
+  int lastVal = MAX_ROMAN_VALUE + 1;
+  int lastLesser = 0;
   for (int i = 0; i < stringLenght; i++) {
     int past = (i > 0) ? getRomanValue(roman[i - 1]) : 0;
     int curr = getRomanValue(roman[i]);
@@ -171,11 +173,28 @@ int romanToArabic(const std::string &input) {
       if (!isRuleFourComplient(past, curr)) {
         return -1;
       }
-      result += next - curr;
+      const int pairVal = next - curr;
+      // Pair value must be in crescent order
+      if (pairVal > lastVal) {
+        return -1;
+      }
+      lastVal = pairVal;
+      lastLesser = curr;
+      result += pairVal;
       ++i; // Skip the next
     }
     // Rule IV: Additive Notation
     else {
+      // Value must be in crescent order
+      if (curr > lastVal) {
+        return -1;
+      }
+      // We cannot add right away a previous subtracted value
+      if (curr == lastLesser) {
+        return -1;
+      }
+      lastLesser = 0;
+      lastVal = curr;
       result += curr;
     }
   }
