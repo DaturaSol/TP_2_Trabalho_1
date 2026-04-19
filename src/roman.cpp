@@ -111,6 +111,25 @@ static bool isAllowedSubtractive(char lesser, char larger) {
   }
 }
 
+// Rule IV.
+/**
+ * Substrative pair is only allowed if the additive form would require repeating
+ * the lesser symbol more than 3 times in a row.
+ */
+static bool isSubtractiveNecessary(char lesser, char larger) {
+  const int lesserVal = getRomanValue(lesser);
+  const int largerVal = getRomanValue(larger);
+  const int difference = largerVal - lesserVal;
+  // If the difference is not larger than 3 times the lesser value,
+  // additive notation works fine, subtraction is not necessary.
+  return difference > 3 * lesserVal;
+}
+
+/**
+ * No additive symbols of the same value may procede a subtrative pair
+ */
+static bool isRuleFourComplient(int past, int curr) { return past != curr; }
+
 // Function
 int romanToArabic(const std::string &input) {
   // Clear whitespaces
@@ -136,6 +155,7 @@ int romanToArabic(const std::string &input) {
   int stringLenght = static_cast<int>(roman.length());
   int result = 0;
   for (int i = 0; i < stringLenght; i++) {
+    int past = (i > 0) ? getRomanValue(roman[i - 1]) : 0;
     int curr = getRomanValue(roman[i]);
     int next = (i + 1 < stringLenght) ? getRomanValue(roman[i + 1]) : 0;
     // Rule III: Substractive Notation
@@ -143,6 +163,12 @@ int romanToArabic(const std::string &input) {
       char lesser = roman[i];
       char larger = roman[i + 1];
       if (!isAllowedSubtractive(lesser, larger)) {
+        return -1;
+      }
+      if (!isSubtractiveNecessary(lesser, larger)) {
+        return -1;
+      }
+      if (!isRuleFourComplient(past, curr)) {
         return -1;
       }
       result += next - curr;
