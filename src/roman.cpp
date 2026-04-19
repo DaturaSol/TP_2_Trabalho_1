@@ -115,7 +115,7 @@ int romanToArabic(const std::string &input) {
   }
 
   // Rule III and IV
-  int result = 0;
+  int result = 1;
 
   // Check range
   if (result < 1 || result > MAX_ROMAN_VALUE) {
