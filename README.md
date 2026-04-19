@@ -1,7 +1,8 @@
 # Trabalho 1 Técnicas de Programação 2
 
 > Nome: Gabriel Martins Silveira de Oliveira  
-> Matrícula: 190042656
+> Matrícula: 190042656  
+> Repository: [DaturaSol/TP_2_Trabalho_1](https://github.com/DaturaSol/TP_2_Trabalho_1)
 
 > [!NOTE]
 > **Why English?**  
