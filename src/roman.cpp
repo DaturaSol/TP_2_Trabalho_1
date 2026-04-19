@@ -93,6 +93,24 @@ static bool isRuleTwoConformant(const std::string &s) {
   return true;
 }
 
+// Rule III.
+static bool isAllowedSubtractive(char lesser, char larger) {
+  switch (lesser) {
+  case 'I': {
+    return larger == 'V' || larger == 'X';
+  }
+  case 'X': {
+    return larger == 'L' || larger == 'C';
+  }
+  case 'C': {
+    return larger == 'D' || larger == 'M';
+  }
+  default: {
+    return false;
+  }
+  }
+}
+
 // Function
 int romanToArabic(const std::string &input) {
   // Clear whitespaces
@@ -115,8 +133,26 @@ int romanToArabic(const std::string &input) {
   }
 
   // Rule III and IV
-  int result = 1;
-
+  int stringLenght = static_cast<int>(roman.length());
+  int result = 0;
+  for (int i = 0; i < stringLenght; i++) {
+    int curr = getRomanValue(roman[i]);
+    int next = (i + 1 < stringLenght) ? getRomanValue(roman[i + 1]) : 0;
+    // Rule III: Substractive Notation
+    if (curr < next) {
+      char lesser = roman[i];
+      char larger = roman[i + 1];
+      if (!isAllowedSubtractive(lesser, larger)) {
+        return -1;
+      }
+      result += next - curr;
+      ++i; // Skip the next
+    }
+    // Rule IV: Additive Notation
+    else {
+      result += curr;
+    }
+  }
   // Check range
   if (result < 1 || result > MAX_ROMAN_VALUE) {
     return -1;
