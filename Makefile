@@ -17,7 +17,7 @@ COV_DIR = coverage
 # $< --> First dependency
 
 # Tells make that these are not files
-.PHONY: all compile test gcov debug cppcheck valgrid clean
+.PHONY: all compile test gcov debug cppcheck valgrid format clean
 
 all: compile test
 
@@ -50,13 +50,16 @@ debug: clean compile
 	gdb ./$(OBJ_DIR)/testRoman
 
 cpplint:
-	cpplint --filter=-build/include_subdir $(SRC_DIR)/* $(INC_DIR)/* $(TEST_DIR)/*
+	cpplint $(SRC_DIR)/* $(INC_DIR)/* $(TEST_DIR)/*
 
 cppcheck:
 	cppcheck --enable=warning .
 
 valgrid: compile
 	valgird --leak-check=full ./$(OBJ_DIR)/testRoman
+
+format:
+	clang-format -i $(SRC_DIR)/* $(INC_DIR)/roman/* $(TEST_DIR)/*
 
 clean: 
 	rm -rf $(OBJ_DIR) $(COV_DIR)
