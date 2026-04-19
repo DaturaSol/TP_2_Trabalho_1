@@ -55,8 +55,8 @@ cpplint:
 cppcheck:
 	cppcheck --enable=warning .
 
-valgrid: compile
-	valgird --leak-check=full ./$(OBJ_DIR)/testRoman
+valgrind: compile
+	valgrind --leak-check=full ./$(OBJ_DIR)/testRoman
 
 format:
 	clang-format -i $(SRC_DIR)/* $(INC_DIR)/roman/* $(TEST_DIR)/*
